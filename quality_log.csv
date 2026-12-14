@@ -1,0 +1,20 @@
+stage,metric,value,note
+input,input_file,data\retail-sales-raw.csv,Read as text; never modified
+input,raw_rows,525,Rows in raw file excluding header
+step1_duplicates,exact_duplicate_rows_removed,25,All 8 fields identical; first copy kept; see duplicates_removed.csv
+step1_duplicates,order_id_conflicts_kept,0,Rows sharing an order_id with different content; kept as distinct transactions
+step2_labels,category_labels_normalised,8,Trailing spaces trimmed and casing standardised (Title Case)
+step3_quarantine,quarantined_rows_total,17,Rows failing a documented constraint; see quarantine.csv
+step3_quarantine,reason_invalid_date,10,A row with several problems is counted under each reason
+step3_quarantine,reason_missing_unit_price,8,A row with several problems is counted under each reason
+step3_quarantine,reason_invalid_unit_price,0,A row with several problems is counted under each reason
+step3_quarantine,reason_invalid_quantity,0,A row with several problems is counted under each reason
+step3_quarantine,reason_invalid_unit_cost,0,A row with several problems is counted under each reason
+step3_quarantine,reason_invalid_returned_flag,0,A row with several problems is counted under each reason
+step3_quarantine,reason_missing_order_id,0,A row with several problems is counted under each reason
+step4_output,accepted_rows,483,Rows in clean_transactions.csv
+step4_output,accepted_returned_rows,39,Kept in clean CSV; line_total left blank (no revenue)
+step4_output,accepted_non_returned_rows,444,line_total = quantity x unit_price
+step4_output,total_line_value_non_returned,699180.0,Sum of line_total
+reconciliation,raw_equals_accepted_plus_duplicates_plus_quarantined,True,525 = 483 + 25 + 17
+integrity,raw_file_unchanged,True,sha256 c66e88733035cb99... identical before and after run
